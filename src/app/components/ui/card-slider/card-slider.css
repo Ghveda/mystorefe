@@ -1,0 +1,43 @@
+.slider-track {
+  scrollbar-width: none;
+}
+
+.slider-track::-webkit-scrollbar {
+  display: none;
+}
+
+.slider-title,
+.slider-item-title {
+  color: #000 !important;
+}
+
+.carousel-control {
+  display: inline-grid !important;
+  width: 44px !important;
+  height: 44px !important;
+  place-items: center !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 9999px !important;
+  background: #141414 !important;
+  color: #fff !important;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+  transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.carousel-control:hover {
+  border: 0 !important;
+  background: #333 !important;
+  color: #fff !important;
+  box-shadow: 0 7px 16px rgb(0 0 0 / 18%);
+  transform: translateY(-2px);
+}
+
+.carousel-control:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.carousel-control:focus-visible {
+  outline: 3px solid #1677ff;
+  outline-offset: 3px;
+}

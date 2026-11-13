@@ -1,0 +1,42 @@
+.action-button {
+  box-sizing: border-box;
+  display: inline-flex !important;
+  min-width: 180px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 28px;
+  border-radius: 9999px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.action-button--light,
+.action-button--light:hover {
+  border-color: #fff !important;
+  color: #fff !important;
+}
+
+.action-button--light:hover {
+  background: #fff !important;
+  color: #141414 !important;
+}
+
+.action-button--dark,
+.action-button--dark:hover {
+  border-color: #141414 !important;
+  color: #141414 !important;
+}
+
+.action-button--dark {
+  background: transparent !important;
+}
+
+.action-button--dark:hover {
+  background: #141414 !important;
+  color: #fff !important;
+}

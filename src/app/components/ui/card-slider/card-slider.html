@@ -1,0 +1,57 @@
+<section class="bg-[#f5f5f2] px-6 py-16 text-[#141414] sm:px-10 sm:py-20 lg:px-14" [attr.aria-label]="title">
+  <div class="mx-auto max-w-7xl">
+    <div class="mb-8 flex items-center justify-between gap-4 sm:mb-10">
+      <h2 class="slider-title text-3xl font-light tracking-tight sm:text-4xl">{{ title }}</h2>
+      <div class="flex shrink-0 gap-2">
+        <button
+          nz-button
+          nzType="default"
+          class="carousel-control"
+          [attr.aria-label]="'Scroll ' + title + ' backward'"
+          (click)="scrollItems(-1)"
+        >
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+        <button
+          nz-button
+          nzType="default"
+          class="carousel-control"
+          [attr.aria-label]="'Scroll ' + title + ' forward'"
+          (click)="scrollItems(1)"
+        >
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div #track class="slider-track flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-2 sm:gap-6">
+      @for (item of items; track item.id) {
+        <a
+          class="group flex min-w-[220px] snap-start flex-col gap-4 text-inherit no-underline sm:min-w-[240px]"
+          [routerLink]="item.link"
+        >
+          <div
+            class="slider-image-frame flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl transition-shadow group-hover:shadow-lg"
+            [style.backgroundColor]="imageFit === 'contain' ? '#fff' : '#e8e8e5'"
+            [class.p-8]="imageFit === 'contain'"
+          >
+            <img
+              class="slider-image h-full w-full"
+              [class.object-contain]="imageFit === 'contain'"
+              [class.object-cover]="imageFit === 'cover'"
+              [src]="item.imageUrl"
+              [alt]="item.imageAlt"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <span class="slider-item-title text-lg font-medium">{{ item.title }}</span>
+        </a>
+      }
+    </div>
+  </div>
+</section>

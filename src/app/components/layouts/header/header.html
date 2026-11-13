@@ -5,7 +5,7 @@
       <span>MyStore</span>
     </a>
 
-    <form class="order-3 flex w-full items-center gap-2 sm:order-none sm:mx-auto sm:max-w-xl sm:flex-1" role="search" (submit)="$event.preventDefault()">
+    <form class="relative order-3 flex w-full items-center gap-2 sm:order-none sm:mx-auto sm:max-w-xl sm:flex-1" role="search" (submit)="submitSearch($event)">
       <label class="sr-only" for="site-search">Search products and companies</label>
       <input
         nz-input
@@ -13,8 +13,29 @@
         type="search"
         class="min-w-0 flex-1"
         placeholder="Search products and companies"
+        [value]="searchTerm"
+        (input)="onSearchInput($event)"
+        (focus)="onSearchFocus()"
+        (keydown.escape)="closeSuggestions()"
       />
       <button nz-button nzType="primary" type="submit">Search</button>
+
+      @if (showSuggestions) {
+        <div class="absolute left-0 right-0 top-full z-50 mt-2 max-h-80 overflow-y-auto rounded-xl border border-[#434343] bg-[#1f1f1f] py-2 shadow-2xl">
+          @for (company of companies; track company.id) {
+            <a
+              class="flex items-center gap-3 px-4 py-3 text-sm text-white no-underline transition-colors hover:bg-[#303030]"
+              [routerLink]="['/company', company.id]"
+              (click)="closeSuggestions()"
+            >
+              <span class="grid size-9 shrink-0 place-items-center rounded-md bg-white p-1.5">
+                <img class="max-h-full max-w-full object-contain" [src]="logoUrl(company.domain)" [alt]="company.name + ' logo'" />
+              </span>
+              <span>{{ company.name }}</span>
+            </a>
+          }
+        </div>
+      }
     </form>
 
     <nav class="ml-auto shrink-0" aria-label="Main navigation">
