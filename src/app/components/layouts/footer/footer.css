@@ -1,0 +1,5 @@
+:host .footer-white,
+:host .footer-white:hover,
+:host .footer-white span {
+  color: #fff !important;
+}
