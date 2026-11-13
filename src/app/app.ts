@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Footer } from './components/layouts/footer/footer';
+import { Header } from './components/layouts/header/header';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [Footer, Header, RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
