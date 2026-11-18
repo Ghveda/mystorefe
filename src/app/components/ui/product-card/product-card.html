@@ -33,11 +33,15 @@
   [nzVisible]="isDetailsVisible"
   [nzTitle]="product.title"
   [nzFooter]="null"
-  [nzWidth]="760"
+  [nzCentered]="true"
+  [nzWidth]="'min(760px, calc(100vw - 24px))'"
+  [nzBodyStyle]="{ padding: '16px', overflowX: 'hidden', maxHeight: 'calc(100dvh - 140px)', overflowY: 'auto' }"
   (nzOnCancel)="closeDetails()"
 >
   <ng-container *nzModalContent>
-    <img class="max-h-[65vh] w-full rounded-xl bg-[#f0f0ec] object-contain" [src]="product.image_url" [alt]="product.title" />
+    <div class="flex w-full justify-center overflow-hidden rounded-xl bg-[#f0f0ec]">
+      <img class="mx-auto block max-h-[60vh] w-auto max-w-full object-contain" [src]="product.image_url" [alt]="product.title" />
+    </div>
     <p class="mt-5 text-base leading-7 text-[#454545]">{{ product.description }}</p>
   </ng-container>
 </nz-modal>
