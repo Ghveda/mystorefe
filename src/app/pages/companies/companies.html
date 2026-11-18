@@ -4,15 +4,7 @@
     <h1 class="text-4xl font-light tracking-tight text-black sm:text-5xl">Companies</h1>
     <div class="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
       @for (company of companies; track company.id) {
-        <a
-          class="group flex flex-col gap-3 text-inherit no-underline"
-          [routerLink]="['/company', company.id]"
-        >
-          <span class="flex aspect-square items-center justify-center rounded-2xl bg-white p-8 transition-shadow group-hover:shadow-lg">
-            <img class="h-20 w-20 object-contain" [src]="logoUrl(company.domain)" [alt]="company.name + ' logo'" />
-          </span>
-          <span class="text-base font-medium text-black">{{ company.name }}</span>
-        </a>
+        <app-company-card [company]="company" />
       }
     </div>
   </div>

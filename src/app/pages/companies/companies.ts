@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { companies, companyLogoUrl } from '../../data/companies';
+import { CompanyCard } from '../../components/ui/company-card/company-card';
+import { companies } from '../../data/companies';
 
 @Component({
-  imports: [RouterLink],
+  imports: [CompanyCard],
   selector: 'app-companies',
   styleUrl: './companies.css',
   templateUrl: './companies.html',
@@ -11,7 +11,4 @@ import { companies, companyLogoUrl } from '../../data/companies';
 export class Companies {
   readonly companies = companies;
 
-  logoUrl(domain: string): string {
-    return companyLogoUrl(domain);
-  }
 }
