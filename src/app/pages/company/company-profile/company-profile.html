@@ -1,0 +1,43 @@
+<section class="bg-[#f5f5f2] px-6 py-10 text-[#141414] sm:px-10 sm:py-14 lg:px-14">
+  <div class="mx-auto max-w-7xl rounded-3xl border border-[#deded8] bg-white p-5 shadow-sm sm:p-8 lg:p-10">
+    <div class="grid gap-8 md:grid-cols-[minmax(0,1fr)_240px] md:gap-10">
+      <div class="min-w-0">
+        <div class="flex items-center gap-5 sm:gap-7">
+          <div class="grid size-20 shrink-0 place-items-center rounded-2xl bg-[#f5f5f2] p-3 sm:size-28 sm:p-5">
+            <img class="max-h-full max-w-full object-contain" [src]="logoUrl(company.domain)" [alt]="company.name + ' logo'" />
+          </div>
+          <div class="min-w-0">
+            <h1 class="break-words text-3xl font-semibold tracking-tight text-black sm:text-4xl">{{ company.name }}</h1>
+            <p class="mt-1 text-sm text-[#555]">{{ company.address }}</p>
+            <p class="mt-2 text-sm text-[#737373]">
+              Listed on MyStore
+              <time [attr.datetime]="company.createdAt">{{ company.createdAt | date: 'mediumDate' }}</time>
+            </p>
+          </div>
+        </div>
+
+        <p class="mt-7 max-w-3xl text-base leading-7 text-[#454545] sm:text-lg sm:leading-8">
+          {{ company.description }}
+        </p>
+      </div>
+
+      <aside class="rounded-2xl bg-[#f5f5f2] p-5 md:self-start" aria-label="Company social links">
+        <h2 class="text-sm font-semibold uppercase tracking-[0.12em] text-[#555]">Social links</h2>
+        <div class="mt-4 grid grid-cols-4 gap-3 sm:grid-cols-7 md:grid-cols-4">
+          @for (social of socialLinks; track social.platform) {
+            <a
+              class="social-link grid size-11 place-items-center rounded-xl bg-white text-lg font-semibold text-[#222] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1677ff] hover:text-white"
+              [href]="social.href"
+              [attr.aria-label]="company.name + ' on ' + social.label"
+              [attr.title]="social.label"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span aria-hidden="true">{{ social.icon }}</span>
+            </a>
+          }
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

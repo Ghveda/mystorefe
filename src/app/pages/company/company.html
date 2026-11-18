@@ -1,0 +1,42 @@
+<main class="min-h-[60vh] bg-[#f5f5f2]">
+  @if (company(); as companyData) {
+    <div class="mx-auto max-w-7xl px-6 pt-5 sm:px-10 lg:px-14">
+      <a
+        class="group inline-flex items-center gap-2 py-2 text-sm font-medium tracking-wide text-[#66645e] no-underline transition-colors hover:text-[#141414] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1677ff]"
+        routerLink="/companies"
+      >
+        <svg class="size-4 transition-transform group-hover:-translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="m14.5 18-6-6 6-6" />
+          <path d="M9 12h11" />
+        </svg>
+        <span>All companies</span>
+      </a>
+    </div>
+    <app-company-profile [company]="companyData" />
+    <section class="bg-[#f5f5f2] px-6 pb-16 text-[#141414] sm:px-10 lg:px-14" aria-labelledby="company-products-title">
+      <div class="mx-auto max-w-7xl border-t border-[#deded8] pt-12">
+        <div class="mb-7 flex items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#777]">Explore the collection</p>
+            <h2 id="company-products-title" class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Products</h2>
+          </div>
+          <span class="text-sm text-[#666]">{{ companyProducts().length }} items</span>
+        </div>
+        @if (companyProducts().length) {
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            @for (product of companyProducts(); track product.id) {
+              <app-product-card [product]="product" />
+            }
+          </div>
+        } @else {
+          <p class="rounded-2xl border border-dashed border-[#c9c9c2] bg-white/60 px-6 py-10 text-center text-[#666]">No products are available yet.</p>
+        }
+      </div>
+    </section>
+  } @else {
+    <section class="px-6 py-20 text-center text-[#141414]">
+      <h1 class="text-3xl font-semibold">Company not found</h1>
+      <a class="mt-5 inline-block text-[#1677ff] underline" routerLink="/companies">Browse all companies</a>
+    </section>
+  }
+</main>

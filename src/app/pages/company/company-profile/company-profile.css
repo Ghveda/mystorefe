@@ -1,0 +1,4 @@
+.social-link:focus-visible {
+  outline: 3px solid #1677ff;
+  outline-offset: 3px;
+}

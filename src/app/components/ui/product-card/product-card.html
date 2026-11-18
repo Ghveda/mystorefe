@@ -1,0 +1,43 @@
+<article class="overflow-hidden rounded-2xl border border-[#e5e5e0] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+  <div class="relative aspect-[4/3] overflow-hidden bg-[#f0f0ec]">
+    <button
+      type="button"
+      class="size-full cursor-zoom-in border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#1677ff]"
+      [attr.aria-label]="'View ' + product.title + ' details'"
+      (click)="openDetails()"
+    >
+      <img class="size-full object-cover" [src]="product.image_url" [alt]="product.title" loading="lazy" decoding="async" />
+    </button>
+    <span
+      class="absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold"
+      [class.bg-emerald-100]="!product.is_sold"
+      [class.text-emerald-800]="!product.is_sold"
+      [class.bg-rose-100]="product.is_sold"
+      [class.text-rose-800]="product.is_sold"
+    >{{ product.is_sold ? 'Sold' : 'Available' }}</span>
+  </div>
+  <div class="p-4 sm:p-5">
+    <h3 class="line-clamp-2 min-h-12 text-lg font-semibold leading-6 text-[#141414]">{{ product.title }}</h3>
+    <div class="mt-4 flex items-end justify-between gap-3">
+      <div>
+        <p class="text-xs uppercase tracking-wide text-[#777]">Selling price</p>
+        <p class="mt-1 text-lg font-semibold text-[#141414]">{{ product.selling_price | currency }}</p>
+      </div>
+      <p class="text-right text-sm text-[#666]">Cost<br /><span class="font-medium text-[#333]">{{ product.cost_price | currency }}</span></p>
+    </div>
+    <p class="mt-3 border-t border-[#eee] pt-3 text-sm text-[#666]">Amount: <span class="font-semibold text-[#222]">{{ product.amount }}</span></p>
+  </div>
+</article>
+
+<nz-modal
+  [nzVisible]="isDetailsVisible"
+  [nzTitle]="product.title"
+  [nzFooter]="null"
+  [nzWidth]="760"
+  (nzOnCancel)="closeDetails()"
+>
+  <ng-container *nzModalContent>
+    <img class="max-h-[65vh] w-full rounded-xl bg-[#f0f0ec] object-contain" [src]="product.image_url" [alt]="product.title" />
+    <p class="mt-5 text-base leading-7 text-[#454545]">{{ product.description }}</p>
+  </ng-container>
+</nz-modal>
