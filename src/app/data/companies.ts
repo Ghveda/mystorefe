@@ -6,6 +6,8 @@ export interface Company {
   createdAt: string;
   address: string;
   description: string;
+  logoUrl?: string;
+  establishmentDate?: string;
 }
 
 export interface CompanySocialLink {

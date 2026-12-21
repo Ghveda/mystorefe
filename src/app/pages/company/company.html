@@ -33,6 +33,8 @@
         }
       </div>
     </section>
+  } @else if (isLoading()) {
+    <section class="px-6 py-20 text-center text-[#666]" role="status">Loading company…</section>
   } @else {
     <section class="px-6 py-20 text-center text-[#141414]">
       <h1 class="text-3xl font-semibold">Company not found</h1>

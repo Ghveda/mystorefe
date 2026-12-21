@@ -4,7 +4,7 @@
     [routerLink]="['/company', company.id]"
   >
     <span class="flex aspect-square items-center justify-center rounded-2xl bg-white p-8 transition-shadow group-hover:shadow-lg">
-      <img class="h-20 w-20 object-contain" [src]="logoUrl(company.domain)" [alt]="company.name + ' logo'" loading="lazy" />
+      <img class="h-20 w-20 object-contain" [src]="company.logoUrl || logoUrl(company.domain)" [alt]="company.name + ' logo'" loading="lazy" />
     </span>
     <span class="text-base font-medium text-black">{{ company.name }}</span>
   </a>

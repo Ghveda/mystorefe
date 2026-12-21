@@ -22,17 +22,23 @@
 
       @if (showSuggestions) {
         <div class="absolute left-0 right-0 top-full z-50 mt-2 max-h-80 overflow-y-auto rounded-xl border border-[#434343] bg-[#1f1f1f] py-2 shadow-2xl">
-          @for (company of companies; track company.id) {
+          @if (isLoadingSuggestions()) {
+            <p class="px-4 py-3 text-sm text-white/70" role="status">Searching companies…</p>
+          } @else if (suggestions().length) {
+            @for (company of suggestions(); track company.id) {
             <a
               class="flex items-center gap-3 px-4 py-3 text-sm text-white no-underline transition-colors hover:bg-[#303030]"
               [routerLink]="['/company', company.id]"
               (click)="closeSuggestions()"
             >
               <span class="grid size-9 shrink-0 place-items-center rounded-md bg-white p-1.5">
-                <img class="max-h-full max-w-full object-contain" [src]="logoUrl(company.domain)" [alt]="company.name + ' logo'" />
+                <img class="max-h-full max-w-full object-contain" [src]="logoUrl(company)" [alt]="company.name + ' logo'" />
               </span>
               <span>{{ company.name }}</span>
             </a>
+            }
+          } @else {
+            <p class="px-4 py-3 text-sm text-white/70">No matching companies found.</p>
           }
         </div>
       }
