@@ -1,24 +1,24 @@
 <header class="border-b border-[#303030] bg-[#1f1f1f]">
   <div class="mx-auto flex min-h-[72px] max-w-7xl flex-wrap items-center gap-4 px-4 py-3 sm:flex-nowrap sm:px-6">
-    <a class="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-lg font-bold text-[#f5f5f5] no-underline" routerLink="/" aria-label="MyStore home">
+    <a class="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-lg font-bold text-[#f5f5f5] no-underline" routerLink="/" aria-label="MyStore-ის მთავარი გვერდი">
       <span class="grid size-8 place-items-center rounded-[9px] bg-[#1677ff] text-base text-white" aria-hidden="true">M</span>
       <span>MyStore</span>
     </a>
 
     <form class="relative order-3 flex w-full items-center gap-2 sm:order-none sm:mx-auto sm:max-w-xl sm:flex-1" role="search" (submit)="submitSearch($event)">
-      <label class="sr-only" for="site-search">Search products and companies</label>
+      <label class="sr-only" for="site-search">კომპანიის ძიება</label>
       <input
         nz-input
         id="site-search"
         type="search"
         class="min-w-0 flex-1"
-        placeholder="Search products and companies"
+        placeholder="მოძებნე კომპანია"
         [value]="searchTerm"
         (input)="onSearchInput($event)"
         (focus)="onSearchFocus()"
         (keydown.escape)="closeSuggestions()"
       />
-      <button nz-button nzType="primary" type="submit">Search</button>
+      <button nz-button nzType="primary" type="submit">ძებნა</button>
 
       @if (showSuggestions) {
         <div class="absolute left-0 right-0 top-full z-50 mt-2 max-h-80 overflow-y-auto rounded-xl border border-[#434343] bg-[#1f1f1f] py-2 shadow-2xl">
@@ -39,8 +39,8 @@
     </form>
 
     <nav class="ml-auto flex shrink-0 items-center gap-1" aria-label="Main navigation">
-      <a nz-button nzType="text" class="!text-white" routerLink="/profile/me">Profile</a>
-      <a nz-button nzType="text" class="!text-white" routerLink="/admin/dashboard">Admin</a>
+      <a nz-button nzType="text" class="!text-white" routerLink="/profile/me">პროფილი</a>
+      <a nz-button nzType="text" class="!text-white" routerLink="/admin/dashboard">ადმინისტრირება</a>
     </nav>
   </div>
 </header>
