@@ -45,8 +45,32 @@
     </form>
 
     <nav class="ml-auto flex shrink-0 items-center gap-1" aria-label="Main navigation">
-      <a nz-button nzType="text" class="!text-white" routerLink="/profile/me">პროფილი</a>
-      <a nz-button nzType="text" class="!text-white" routerLink="/admin/dashboard">ადმინისტრირება</a>
+      @if (userService.isAuthorized()) {
+      <button
+        type="button"
+        nz-dropdown
+        nzTrigger="click"
+        [nzDropdownMenu]="accountMenu"
+        class="flex items-center gap-2 rounded-full text-white focus-visible:outline-2 focus-visible:outline-[#1677ff]"
+        aria-label="ანგარიშის მენიუ"
+      >
+        <nz-avatar [nzSize]="36" nzIcon="user" />
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      <nz-dropdown-menu #accountMenu="nzDropdownMenu">
+        <ul nz-menu>
+          <li nz-menu-item><a routerLink="/profile/me">პროფილი</a></li>
+          <li nz-menu-item><a routerLink="/admin/dashboard">ადმინისტრირება</a></li>
+          <li nz-menu-divider></li>
+          <li nz-menu-item nzDisabled>გასვლა</li>
+        </ul>
+      </nz-dropdown-menu>
+      } @else {
+        <button nz-button nzType="primary" type="button" (click)="accountDialog = 'login'">შესვლა</button>
+      }
     </nav>
   </div>
 </header>
+<app-account-dialog [(mode)]="accountDialog" />

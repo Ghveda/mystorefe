@@ -55,4 +55,12 @@ export class HttpService {
   ): Observable<TResponse> {
     return this.http.request<TResponse>(method, url, options);
   }
+
+  private headerOptions(): HttpHeaders {
+    const token = '';
+
+    return new HttpHeaders({
+      Authorization: `Bearer ${token}`,
+    });
+  }
 }

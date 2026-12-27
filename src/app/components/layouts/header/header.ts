@@ -3,12 +3,17 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzInputModule } from 'ng-zorro-antd/input';
+import { NzAvatarModule } from 'ng-zorro-antd/avatar';
+import { NzDropdownModule } from 'ng-zorro-antd/dropdown';
+import { NzMenuModule } from 'ng-zorro-antd/menu';
 import { Subject, catchError, distinctUntilChanged, finalize, map, of, switchMap, timer } from 'rxjs';
 import { Company, companyLogoUrl } from '../../../data/companies';
 import { CompaniesService } from '../../../services/companies.service';
+import { UserService } from '../../../services/user.service';
+import { AccountDialog } from './account-dialog/account-dialog';
 
 @Component({
-  imports: [RouterLink, NzButtonModule, NzInputModule],
+  imports: [RouterLink, NzButtonModule, NzInputModule, NzAvatarModule, NzDropdownModule, NzMenuModule, AccountDialog],
   selector: 'app-header',
   host: { class: 'block' },
   styleUrl: './header.css',
@@ -17,6 +22,8 @@ import { CompaniesService } from '../../../services/companies.service';
 export class Header {
   private readonly router = inject(Router);
   private readonly companiesService = inject(CompaniesService);
+  readonly userService = inject(UserService);
+  accountDialog: 'login' | 'register' | null = null;
   private readonly searchTerms = new Subject<string>();
 
   readonly suggestions = signal<Company[]>([]);
