@@ -1,6 +1,7 @@
 import { HttpClient, HttpContext, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
+import { UserService } from './user.service';
 
 export interface HttpRequestOptions {
   headers?: HttpHeaders;
@@ -15,6 +16,8 @@ export interface HttpRequestOptions {
 @Injectable({ providedIn: 'root' })
 export class HttpService {
   private readonly http = inject(HttpClient);
+  private userService = inject(UserService);
+
   readonly baseUrl = 'http://localhost:3000';
 
   resolveUrl(path: string): string {
@@ -23,7 +26,7 @@ export class HttpService {
   }
 
   get<TResponse>(url: string, options: HttpRequestOptions = {}): Observable<TResponse> {
-    return this.http.get<TResponse>(this.resolveUrl(url), options);
+    return this.http.get<TResponse>(this.resolveUrl(url), this.headerOptions(options));
   }
 
   post<TResponse, TBody = unknown>(
@@ -31,7 +34,7 @@ export class HttpService {
     body: TBody,
     options: HttpRequestOptions = {},
   ): Observable<TResponse> {
-    return this.http.post<TResponse>(this.resolveUrl(url), body, options);
+    return this.http.post<TResponse>(this.resolveUrl(url), body, this.headerOptions(options));
   }
 
   put<TResponse, TBody = unknown>(
@@ -39,7 +42,7 @@ export class HttpService {
     body: TBody,
     options: HttpRequestOptions = {},
   ): Observable<TResponse> {
-    return this.http.put<TResponse>(this.resolveUrl(url), body, options);
+    return this.http.put<TResponse>(this.resolveUrl(url), body, this.headerOptions(options));
   }
 
   patch<TResponse, TBody = unknown>(
@@ -47,11 +50,11 @@ export class HttpService {
     body: TBody,
     options: HttpRequestOptions = {},
   ): Observable<TResponse> {
-    return this.http.patch<TResponse>(this.resolveUrl(url), body, options);
+    return this.http.patch<TResponse>(this.resolveUrl(url), body, this.headerOptions(options));
   }
 
   delete<TResponse>(url: string, options: HttpRequestOptions = {}): Observable<TResponse> {
-    return this.http.delete<TResponse>(this.resolveUrl(url), options);
+    return this.http.delete<TResponse>(this.resolveUrl(url), this.headerOptions(options));
   }
 
   request<TResponse>(
@@ -59,14 +62,21 @@ export class HttpService {
     url: string,
     options: HttpRequestOptions & { body?: unknown } = {},
   ): Observable<TResponse> {
-    return this.http.request<TResponse>(method, this.resolveUrl(url), options);
+    return this.http.request<TResponse>(method, this.resolveUrl(url), this.headerOptions(options));
   }
 
-  private headerOptions(): HttpHeaders {
-    const token = '';
+  private headerOptions(options: HttpRequestOptions = {}): HttpRequestOptions {
+    let headers = options.headers ?? new HttpHeaders();
 
-    return new HttpHeaders({
-      Authorization: `Bearer ${token}`,
-    });
+    const token = this.userService.currentUser()?.token;
+
+    if (token) {
+      headers = headers.set('Authorization', `Bearer ${token}`);
+    }
+
+    return {
+      ...options,
+      headers,
+    };
   }
 }

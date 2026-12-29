@@ -1,7 +1,14 @@
 <main class="min-h-[60vh] bg-[#f5f5f2] px-6 py-12 text-[#141414] sm:px-10 sm:py-16 lg:px-14">
   <section class="mx-auto max-w-7xl" aria-labelledby="profile-title">
     <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#777]">Your account</p>
-    <h1 id="profile-title" class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Profile</h1>
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <h1 id="profile-title" class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Profile</h1>
+      @if (isOwnProfile()) {
+        <button type="button" class="cursor-pointer rounded-full bg-[#1677ff] px-5 py-2.5 font-medium text-white hover:bg-[#0958d9]" (click)="openEdit()">
+          Edit profile
+        </button>
+      }
+    </div>
 
     @if (loading()) {
       <p class="mt-8 text-[#666]" role="status">Loading profile…</p>
@@ -37,3 +44,42 @@
   </section>
 
 </main>
+
+<nz-modal
+  [nzVisible]="editing()"
+  nzTitle="Edit profile"
+  [nzFooter]="null"
+  [nzCentered]="true"
+  [nzWidth]="'min(440px, calc(100vw - 24px))'"
+  (nzOnCancel)="editing.set(false)"
+>
+  <ng-container *nzModalContent>
+    <form class="grid gap-4 py-2" (submit)="$event.preventDefault(); saveEdit()">
+      <label class="grid gap-1.5 text-sm font-medium">
+        Username
+        <input nz-input [value]="editModel().username" (input)="updateEditField('username', $event)" autocomplete="username" />
+      </label>
+      @if (submitted()) {
+        @for (error of editForm.username().errors(); track $index) {
+          <p class="text-sm text-red-600" role="alert">{{ error.message }}</p>
+        }
+      }
+      <label class="grid gap-1.5 text-sm font-medium">
+        Phone number
+        <input nz-input type="tel" [value]="editModel().phone" (input)="updateEditField('phone', $event)" autocomplete="tel" />
+      </label>
+      @if (submitted()) {
+        @for (error of editForm.phone().errors(); track $index) {
+          <p class="text-sm text-red-600" role="alert">{{ error.message }}</p>
+        }
+      }
+      @if (editError()) {
+        <p class="text-sm text-red-600" role="alert">{{ editError() }}</p>
+      }
+      <div class="flex justify-end gap-3">
+        <button type="button" class="cursor-pointer rounded-lg border border-[#ddd] px-4 py-2" [disabled]="saving()" (click)="editing.set(false)">Cancel</button>
+        <button type="submit" class="cursor-pointer rounded-lg bg-[#1677ff] px-4 py-2 text-white disabled:opacity-50" [disabled]="saving()">{{ saving() ? 'Saving…' : 'Save' }}</button>
+      </div>
+    </form>
+  </ng-container>
+</nz-modal>

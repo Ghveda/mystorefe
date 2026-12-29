@@ -9,6 +9,11 @@ export interface LoginRequest {
 
 export type RegisterRequest = LoginRequest;
 
+export interface UpdateProfileRequest {
+  username?: string;
+  phone?: string;
+}
+
 export interface UserResponse {
   id: number;
   username: string;
@@ -36,5 +41,9 @@ export class AccountService {
 
   getUser(id: string | number): Observable<UserResponse> {
     return this.http.get<UserResponse>(`${this.usersUrl}/${encodeURIComponent(String(id))}`);
+  }
+
+  updateUser(id: number, request: UpdateProfileRequest): Observable<UserResponse> {
+    return this.http.put<UserResponse, UpdateProfileRequest>(`${this.usersUrl}/${id}`, request);
   }
 }

@@ -11,6 +11,11 @@ export class UserService {
     sessionStorage.setItem('currentUser', JSON.stringify(user));
   }
 
+  logout() {
+    localStorage.removeItem('currentUser');
+    this.currentUser.set(null);
+  }
+
   private restoreUser(): AuthResponse | null {
     try {
       const stored = localStorage.getItem('currentUser');
