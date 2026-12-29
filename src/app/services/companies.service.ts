@@ -4,8 +4,7 @@ import { Observable, map } from 'rxjs';
 import { Company } from '../data/companies';
 import { HttpService } from './http.service';
 
-const API_ORIGIN = 'http://localhost:8080';
-const COMPANIES_ENDPOINT = `${API_ORIGIN}/api/companies`;
+const COMPANIES_ENDPOINT = '/api/companies';
 
 export interface CompanyApiResponse {
   id: number;
@@ -69,6 +68,6 @@ export class CompaniesService {
   private resolveLogoUrl(logoUrl: string): string {
     if (!logoUrl) return '';
     if (/^https?:\/\//i.test(logoUrl)) return logoUrl;
-    return `${API_ORIGIN}/${logoUrl.replace(/^\/+/, '')}`;
+    return this.http.resolveUrl(logoUrl);
   }
 }

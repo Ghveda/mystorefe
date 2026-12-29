@@ -7,26 +7,20 @@
   (nzOnCancel)="close()"
 >
   <ng-container *nzModalContent>
-    <form class="grid gap-4 py-2" #accountForm="ngForm" (ngSubmit)="submit()">
-      @if (mode() === 'register') {
-        <label class="grid gap-1.5 text-sm font-medium">
-          მომხმარებლის სახელი
-          <input nz-input name="username" [(ngModel)]="username" autocomplete="username" required />
-        </label>
-      }
+    <form class="grid gap-4 py-2" (submit)="$event.preventDefault(); submit()">
       <label class="grid gap-1.5 text-sm font-medium">
         ელფოსტა
-        <input nz-input type="email" name="email" [(ngModel)]="email" autocomplete="email" required email />
+        <input nz-input type="email" [formField]="accountForm.email" autocomplete="email" />
       </label>
       <label class="grid gap-1.5 text-sm font-medium">
         პაროლი
-        <input nz-input type="password" name="password" [(ngModel)]="password" [attr.autocomplete]="mode() === 'register' ? 'new-password' : 'current-password'" required />
+        <input nz-input type="password" [formField]="accountForm.password" [attr.autocomplete]="mode() === 'register' ? 'new-password' : 'current-password'" />
       </label>
-      @if (notice) {
-        <p class="text-sm text-[#666]" role="status">{{ notice }}</p>
+      @if (notice()) {
+        <p class="text-sm text-[#666]" role="status">{{ notice() }}</p>
       }
-      <button class="rounded-lg bg-[#1677ff] px-4 py-2 font-medium text-white disabled:opacity-50" type="submit" [disabled]="accountForm.invalid || submitting">
-        {{ submitting ? 'მოთხოვნა იგზავნება…' : mode() === 'register' ? 'რეგისტრაცია' : 'შესვლა' }}
+      <button class="rounded-lg bg-[#1677ff] px-4 py-2 font-medium text-white disabled:opacity-50" type="submit" [disabled]="accountForm().invalid() || submitting()">
+        {{ submitting() ? 'მოთხოვნა იგზავნება…' : mode() === 'register' ? 'რეგისტრაცია' : 'შესვლა' }}
       </button>
     </form>
     <p class="mt-4 text-center text-sm text-[#666]">

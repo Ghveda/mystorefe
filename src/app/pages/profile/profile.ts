@@ -1,27 +1,37 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { catchError, distinctUntilChanged, map, of, switchMap } from 'rxjs';
 import { NzAvatarModule } from 'ng-zorro-antd/avatar';
-import { ActionButton } from '../../components/ui/action-button/action-button';
-import { CompanyCard } from '../../components/ui/company-card/company-card';
-import { companies } from '../../data/companies';
-
-interface ProfileDetails {
-  username: string;
-  email: string;
-  phoneNumber: string;
-}
+import { AccountService, UserResponse } from '../../services/account.service';
 
 @Component({
-  imports: [CompanyCard, ActionButton, NzAvatarModule],
+  imports: [NzAvatarModule],
   selector: 'app-profile',
   styleUrl: './profile.css',
   templateUrl: './profile.html',
 })
 export class Profile {
-  readonly ownedCompanies = companies.filter((company) => ['patagonia', 'osprey'].includes(company.id));
+  private readonly route = inject(ActivatedRoute);
+  private readonly accountService = inject(AccountService);
+  readonly profile = signal<UserResponse | null>(null);
+  readonly loading = signal(true);
 
-  readonly profile: ProfileDetails = {
-    username: 'Giorgi Ghvedashvili',
-    email: 'Ghvedashvili1997@gmail.com',
-    phoneNumber: 'Not provided',
-  };
+  constructor() {
+    this.route.paramMap.pipe(
+      map((params) => params.get('userId')),
+      distinctUntilChanged(),
+      switchMap((id) => {
+        this.profile.set(null);
+        this.loading.set(true);
+        return id && /^\d+$/.test(id)
+          ? this.accountService.getUser(id).pipe(catchError(() => of(null)))
+          : of(null);
+      }),
+      takeUntilDestroyed(),
+    ).subscribe((user) => {
+      this.profile.set(user);
+      this.loading.set(false);
+    });
+  }
 }

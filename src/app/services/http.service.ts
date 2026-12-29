@@ -15,9 +15,15 @@ export interface HttpRequestOptions {
 @Injectable({ providedIn: 'root' })
 export class HttpService {
   private readonly http = inject(HttpClient);
+  readonly baseUrl = 'http://localhost:3000';
+
+  resolveUrl(path: string): string {
+    if (/^https?:\/\//i.test(path)) return path;
+    return `${this.baseUrl}/${path.replace(/^\/+/, '')}`;
+  }
 
   get<TResponse>(url: string, options: HttpRequestOptions = {}): Observable<TResponse> {
-    return this.http.get<TResponse>(url, options);
+    return this.http.get<TResponse>(this.resolveUrl(url), options);
   }
 
   post<TResponse, TBody = unknown>(
@@ -25,7 +31,7 @@ export class HttpService {
     body: TBody,
     options: HttpRequestOptions = {},
   ): Observable<TResponse> {
-    return this.http.post<TResponse>(url, body, options);
+    return this.http.post<TResponse>(this.resolveUrl(url), body, options);
   }
 
   put<TResponse, TBody = unknown>(
@@ -33,7 +39,7 @@ export class HttpService {
     body: TBody,
     options: HttpRequestOptions = {},
   ): Observable<TResponse> {
-    return this.http.put<TResponse>(url, body, options);
+    return this.http.put<TResponse>(this.resolveUrl(url), body, options);
   }
 
   patch<TResponse, TBody = unknown>(
@@ -41,11 +47,11 @@ export class HttpService {
     body: TBody,
     options: HttpRequestOptions = {},
   ): Observable<TResponse> {
-    return this.http.patch<TResponse>(url, body, options);
+    return this.http.patch<TResponse>(this.resolveUrl(url), body, options);
   }
 
   delete<TResponse>(url: string, options: HttpRequestOptions = {}): Observable<TResponse> {
-    return this.http.delete<TResponse>(url, options);
+    return this.http.delete<TResponse>(this.resolveUrl(url), options);
   }
 
   request<TResponse>(
@@ -53,7 +59,7 @@ export class HttpService {
     url: string,
     options: HttpRequestOptions & { body?: unknown } = {},
   ): Observable<TResponse> {
-    return this.http.request<TResponse>(method, url, options);
+    return this.http.request<TResponse>(method, this.resolveUrl(url), options);
   }
 
   private headerOptions(): HttpHeaders {

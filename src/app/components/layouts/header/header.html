@@ -61,7 +61,7 @@
       </button>
       <nz-dropdown-menu #accountMenu="nzDropdownMenu">
         <ul nz-menu>
-          <li nz-menu-item><a routerLink="/profile/me">პროფილი</a></li>
+          <li nz-menu-item><a [routerLink]="['/profile', userService.currentUser()?.id]">პროფილი</a></li>
           <li nz-menu-item><a routerLink="/admin/dashboard">ადმინისტრირება</a></li>
           <li nz-menu-divider></li>
           <li nz-menu-item nzDisabled>გასვლა</li>
